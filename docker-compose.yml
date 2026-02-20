@@ -9,7 +9,7 @@ services:
       DATABASE_TYPE: ${DATABASE_TYPE:-postgresql}
       DATABASE_URL: ${DATABASE_URL:-comet:comet@postgres:5432/comet}
     env_file:
-      - .envhttps://github.com/notifications
+      - .env
     volumes:
       - comet_data:/app/data
     healthcheck:
