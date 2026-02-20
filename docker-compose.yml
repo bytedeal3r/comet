@@ -4,7 +4,7 @@ services:
     image: g0ldyy/comet
     restart: unless-stopped
     ports:
-      - "1338:1338"
+      - "8000:8000"
     environment:
       DATABASE_TYPE: ${DATABASE_TYPE:-postgresql}
       DATABASE_URL: ${DATABASE_URL:-comet:comet@postgres:5432/comet}
@@ -13,7 +13,7 @@ services:
     volumes:
       - comet_data:/app/data
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:1338/health"]
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8000/health"]
       interval: 5s
       timeout: 5s
       retries: 5
